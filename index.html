@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DRS Hair Studio</title>
+    <meta name="description" content="DRS Hair Studio - a monochrome luxury hair and nail atelier specializing in precision cuts, technical color, and considered manicure & pedicure care." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind (CDN + external config, loaded in order) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Custom styling -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="antialiased selection:bg-white selection:text-black">
+    <div class="grain"></div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header x-data="{ mobileMenuOpen: false, scrolled: false }"
+            x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 24 })"
+            class="fixed top-0 inset-x-0 z-50">
+        <nav :class="scrolled ? 'bg-zinc-950/60 border-white/10' : 'bg-transparent border-transparent'"
+             class="backdrop-blur-xl border-b transition-colors duration-500">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="flex items-center justify-between h-20">
+
+                    <!-- Brand mark -->
+                    <a href="#top" class="flex items-center gap-3 focus-ring rounded-sm" aria-label="DRS Hair Studio, home">
+                        <img src="redrshairsaloncode/logoWithoutBackground.png" alt="DRS Logo" class="h-9 w-auto object-contain">
+                        <span class="hidden sm:inline text-[10px] tracking-[0.35em] uppercase text-zinc-400 font-sans font-light">DRS Hair Studio</span>
+                    </a>
+
+                    <!-- Desktop links -->
+                    <div class="hidden md:flex items-center gap-10">
+                        <a href="#services" class="text-xs tracking-[0.2em] uppercase text-zinc-400 hover:text-white transition-colors duration-300 focus-ring rounded-sm">Services</a>
+                        <a href="#about" class="text-xs tracking-[0.2em] uppercase text-zinc-400 hover:text-white transition-colors duration-300 focus-ring rounded-sm">About</a>
+                        <a href="#policies" class="text-xs tracking-[0.2em] uppercase text-zinc-400 hover:text-white transition-colors duration-300 focus-ring rounded-sm">Policies</a>
+                        <a href="#book"
+                           class="btn-ghost text-xs tracking-[0.2em] uppercase text-black bg-white px-5 py-2.5 rounded-full hover:shadow-[0_0_30px_rgba(255,255,255,0.35)] focus-ring">Book Appointment</a>
+                    </div>
+
+                    <!-- Mobile toggle -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                            class="md:hidden relative z-50 w-9 h-9 flex flex-col items-center justify-center gap-[6px] focus-ring rounded-sm"
+                            :aria-expanded="mobileMenuOpen"
+                            aria-label="Toggle navigation menu">
+                        <span class="block w-6 h-px bg-white transition-transform duration-300" :class="mobileMenuOpen ? 'rotate-45 translate-y-[7px]' : ''"></span>
+                        <span class="block w-6 h-px bg-white transition-opacity duration-300" :class="mobileMenuOpen ? 'opacity-0' : 'opacity-100'"></span>
+                        <span class="block w-6 h-px bg-white transition-transform duration-300" :class="mobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : ''"></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Backdrop Overlay (Dims & Blurs Background) -->
+        <div x-cloak
+             x-show="mobileMenuOpen"
+             x-transition:enter="transition-opacity ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="mobileMenuOpen = false"
+             class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm md:hidden"></div>
+
+        <!-- Slide-out Right Sidebar -->
+        <div x-cloak
+             x-show="mobileMenuOpen"
+             x-transition:enter="transition ease-out duration-300 transform"
+             x-transition:enter-start="translate-x-full"
+             x-transition:enter-end="translate-x-0"
+             x-transition:leave="transition ease-in duration-200 transform"
+             x-transition:leave-start="translate-x-0"
+             x-transition:leave-end="translate-x-full"
+             class="fixed inset-y-0 right-0 z-50 w-72 bg-zinc-950/95 border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl md:hidden">
+
+            <!-- Sidebar Header & Links -->
+            <div>
+                <!-- Top bar inside drawer with logo mark and close icon -->
+                <div class="flex items-center justify-between border-b border-white/10 pb-6 mb-8">
+                    <span class="font-serif text-lg text-white">Menu</span>
+                    <button @click="mobileMenuOpen = false" class="text-zinc-400 hover:text-white p-1 focus-ring rounded-sm" aria-label="Close menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="flex flex-col gap-6">
+                    <a @click="mobileMenuOpen = false" href="#services" class="text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors duration-200">Services</a>
+                    <a @click="mobileMenuOpen = false" href="#about" class="text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors duration-200">About</a>
+                    <a @click="mobileMenuOpen = false" href="#policies" class="text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors duration-200">Policies</a>
+                </nav>
+            </div>
+
+            <!-- Bottom Action Button -->
+            <div class="pt-6 border-t border-white/10">
+                <a @click="mobileMenuOpen = false" href="#book" class="block w-full text-center text-xs tracking-[0.2em] uppercase text-black bg-white py-3 rounded-full font-medium hover:bg-zinc-200 transition-colors">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
+
+        <!-- ambient glow -->
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-white/5 blur-[160px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-14 items-center relative">
+
+            <!-- Copy -->
+            <div class="lg:col-span-7 fade-up">
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="h-px w-10 bg-white/40"></span>
+                    <span class="text-[11px] tracking-[0.35em] uppercase text-zinc-400">Est. Hair &amp; Nail Atelier</span>
+                </div>
+
+                <h1 class="font-serif text-white leading-[1.05] text-5xl sm:text-6xl lg:text-7xl">
+                    Precision Styling.<br />
+                    <span class="serif-italic text-zinc-300">Flawless</span> Details.
+                </h1>
+
+                <p class="mt-8 max-w-md text-zinc-400 text-base leading-relaxed font-light">
+                    DRS Hair Studio is a monochrome atelier for hair and nail artistry, where every cut, color, and finish is considered, deliberate, and entirely your own.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#book"
+                       class="btn-ghost text-center text-xs tracking-[0.2em] uppercase text-black bg-white px-8 py-4 rounded-full hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] focus-ring">Schedule Your Session</a>
+                    <a href="#services"
+                       class="btn-ghost text-center text-xs tracking-[0.2em] uppercase text-white border border-white/20 px-8 py-4 rounded-full hover:bg-white/5 hover:border-white/40 focus-ring">View Full Menu</a>
+                </div>
+
+                <div class="mt-14 flex items-center gap-10">
+                    <span class="h-10 w-px bg-white/10"></span>
+                    <div>
+                        <p class="font-serif text-2xl text-white">4</p>
+                        <p class="text-[10px] tracking-[0.2em] uppercase text-zinc-500 mt-1">Studio Departments</p>
+                    </div>
+                    <span class="h-10 w-px bg-white/10"></span>
+                    <div>
+                        <p class="font-serif text-2xl text-white">1:1</p>
+                        <p class="text-[10px] tracking-[0.2em] uppercase text-zinc-500 mt-1">Private Consultation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portrait card -->
+            <div class="lg:col-span-5 fade-up" style="animation-delay: 0.15s">
+                <div class="relative mx-auto max-w-sm">
+                    <div class="absolute -inset-4 rounded-[2rem] border border-white/5"></div>
+                    <div class="relative rounded-[1.75rem] overflow-hidden border border-white/10 glow" style="aspect-ratio: 3 / 4;">
+                        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80&sat=-100"
+                             alt="Stylist at DRS Hair Studio precisely cutting a client's hair"
+                             class="absolute inset-0 w-full h-full object-cover grayscale contrast-125" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+
+                        <!-- bottom glass card -->
+                        <div class="absolute bottom-5 left-5 right-5 backdrop-blur-xl bg-zinc-900/30 border border-white/10 rounded-2xl p-5">
+                            <p class="font-serif serif-italic text-lg text-white">"Precision is the beginning of elegance."</p>
+                            <p class="mt-2 text-[10px] tracking-[0.2em] uppercase text-zinc-400">Studio Director, DRS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ SERVICE MENU ============ -->
+    <section id="services" class="relative py-20 sm:py-28 border-t border-white/5 bg-zinc-950 overflow-hidden w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+            <div class="reveal-wrap reveal max-w-2xl mb-12 sm:mb-16" x-data>
+                <div class="flex items-center gap-4 mb-4 sm:mb-6">
+                    <span class="h-px w-10 bg-white/40"></span>
+                    <span class="text-[11px] tracking-[0.35em] uppercase text-zinc-400">The Menu</span>
+                </div>
+                <h2 class="font-serif text-white text-3xl sm:text-5xl leading-tight">
+                    Four departments,<br /><span class="serif-italic text-zinc-300">one standard</span> of craft.
+                </h2>
+            </div>
+
+            <div x-data="{ activeTab: 'hair' }" class="reveal">
+
+                <!-- Tabs -->
+                <div class="flex items-center gap-8 sm:gap-10 border-b border-white/10 mb-8 overflow-x-auto no-scrollbar">
+                    <button @click="activeTab = 'hair'"
+                            class="tab-underline pb-4 sm:pb-5 text-xs sm:text-sm tracking-[0.15em] uppercase transition-colors duration-300 focus-ring whitespace-nowrap"
+                            :class="activeTab === 'hair' ? 'active text-white' : 'text-zinc-500 hover:text-zinc-300'">
+                        Hair Services
+                    </button>
+                    <button @click="activeTab = 'nails'"
+                            class="tab-underline pb-4 sm:pb-5 text-xs sm:text-sm tracking-[0.15em] uppercase transition-colors duration-300 focus-ring whitespace-nowrap"
+                            :class="activeTab === 'nails' ? 'active text-white' : 'text-zinc-500 hover:text-zinc-300'">
+                        Nail Care
+                    </button>
+                </div>
+
+                <!-- TAB CONTENT SLIDER CONTAINER -->
+                <div class="w-full overflow-hidden pt-2 pb-4">
+
+                    <!-- Sliding Track -->
+                    <div class="flex w-[200%] transition-transform duration-500 ease-in-out transform"
+                         :class="activeTab === 'hair' ? 'translate-x-0' : '-translate-x-1/2'">
+
+                        <!-- HAIR PANEL (First 100% view) -->
+                        <div class="w-1/2 pr-3 sm:pr-6 lg:pr-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+                            <!-- Dept 01 Card Container -->
+                            <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 rounded-2xl p-5 sm:p-8 sm:backdrop-blur-md hover:border-white/30 transition-colors duration-300">
+                                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-white/5">
+                                    <div class="w-11 h-11 rounded-full border border-white/15 bg-zinc-900 flex items-center justify-center shrink-0">
+                                        <!-- scissors icon -->
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="6" cy="6" r="3"></circle>
+                                            <circle cx="6" cy="18" r="3"></circle>
+                                            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                                            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                                            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-white">Cuts &amp; Styling</h3>
+                                    </div>
+                                </div>
+
+                                <ul class="divide-y divide-white/5">
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Signature Precision Cut</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Full consultation, wash, custom cut, and structured finish tailored to your facial architecture.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Editorial Blowout</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">High-velocity styling focusing on volume, texture, and long-lasting sculpted movement.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Bridal &amp; Event Styling</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Custom occasion styling. Comprehensive pre-event trial included, with on-location service upon request.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Men's Architectural Cut</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Precision clipper and shear detailing complete with a soothing hot towel treatment.</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Dept 02 Card Container -->
+                            <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 rounded-2xl p-5 sm:p-8 sm:backdrop-blur-md hover:border-white/30 transition-colors duration-300">
+                                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-white/5">
+                                    <div class="w-11 h-11 rounded-full border border-white/15 bg-zinc-900 flex items-center justify-center shrink-0">
+                                        <!-- tint brush icon -->
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path>
+                                            <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-white">Color &amp; Technical</h3>
+                                    </div>
+                                </div>
+
+                                <ul class="divide-y divide-white/5">
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Full Dimensional Color</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Custom hand-painted balayage or precision foil application for multidimensional depth.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Root Refresh &amp; Gloss</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Seamless regrowth blending paired with a high-shine tonal gloss treatment.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Keratin Smoothing</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Advanced smoothing therapy designed to eliminate frizz and refine hair structure.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Corrective Color Session</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Comprehensive, multi-step tone correction and structural restoration starting with a private consultation.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- NAILS PANEL (Second 100% view) -->
+                        <div class="w-1/2 pl-3 sm:pl-6 lg:pl-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+                            <!-- Dept 03 Card Container -->
+                            <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 rounded-2xl p-5 sm:p-8 sm:backdrop-blur-md hover:border-white/30 transition-colors duration-300">
+                                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-white/5">
+                                    <div class="w-11 h-11 rounded-full border border-white/15 bg-zinc-900 flex items-center justify-center shrink-0">
+                                        <!-- manicure hand icon -->
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"></path>
+                                            <path d="M11 10.5V3.5a1.5 1.5 0 0 1 3 0v7"></path>
+                                            <path d="M14 10.5V4.5a1.5 1.5 0 0 1 3 0V13"></path>
+                                            <path d="M17 11.5a1.5 1.5 0 0 1 3 0V16c0 3.5-2.5 6-6 6h-1c-3 0-4.5-1-6-3l-2.5-4.5c-.5-1 .2-2 1.2-2 .6 0 1.1.3 1.4.8L8 18"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-white">Manicures</h3>
+                                    </div>
+                                </div>
+
+                                <ul class="divide-y divide-white/5">
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Signature Manicure</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Precision shaping, detailed cuticle care, hydrating hand massage, and classic polish finish.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Gel &amp; Structured Overlay</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">High-durability gel application featuring reinforced tips for maximum natural nail protection.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Paraffin Hand Ritual</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Deeply hydrating warm-wax thermal treatment designed to restore skin texture and tone.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Hand-Painted Detailing</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Bespoke fine-line artwork and custom graphic accents tailored to your personal aesthetic.</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Dept 04 Card Container -->
+                            <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 rounded-2xl p-5 sm:p-8 sm:backdrop-blur-md hover:border-white/30 transition-colors duration-300">
+                                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-white/5">
+                                    <div class="w-11 h-11 rounded-full border border-white/15 bg-zinc-900 flex items-center justify-center shrink-0">
+                                        <!-- pedicure spa icon -->
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 15c0-3.5 2-5 3-8 .6-1.8 2.4-3 4-2s1 3-.5 4.5c-1 1-1.5 2-1.5 3.5"></path>
+                                            <path d="M4 15h13a3 3 0 0 1 3 3v0a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"></path>
+                                            <line x1="8" y1="8.5" x2="9.2" y2="9.4"></line>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-white">Pedicures</h3>
+                                    </div>
+                                </div>
+
+                                <ul class="divide-y divide-white/5">
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Signature Spa Pedicure</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Warm herbal soak, detailed exfoliation, cuticle and nail shaping, paired with an extended foot massage.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Gel Finish Pedicure</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Full pedicure ritual completed with a high-gloss, chip-resistant gel layer engineered for long wear.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Callus &amp; Renewal Therapy</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Targeted skin resurfacing treatment utilizing rich hydration complexes to soften and restore texture.</p>
+                                    </li>
+                                    <li class="service-row py-4 px-3 rounded-lg">
+                                        <p class="text-white text-sm font-medium">Express Polish Change</p>
+                                        <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">A streamlined 20-minute refresh featuring surface nail prep, shaping, and precise polish re-application.</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT / ETHOS ============ -->
+    <section id="about" class="relative py-20 sm:py-28 border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
+                <!-- Left: image -->
+                <div class="reveal" x-data>
+                    <div class="relative rounded-[1.75rem] overflow-hidden border border-white/10 aspect-[4/5] w-full">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80&sat=-100"
+                             alt="Minimalist interior of the DRS Hair Studio treatment room"
+                             class="absolute inset-0 w-full h-full object-cover grayscale contrast-125" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Right: ethos grid -->
+                <div class="reveal" x-data>
+                    <div class="flex items-center gap-4 mb-4 sm:mb-6">
+                        <span class="h-px w-10 bg-white/40"></span>
+                        <span class="text-[11px] tracking-[0.35em] uppercase text-zinc-400">Studio Ethos</span>
+                    </div>
+                    <h2 class="font-serif text-white text-3xl sm:text-4xl leading-tight mb-8 sm:mb-10">
+                        Craft over trend.<br /><span class="serif-italic text-zinc-300">Always considered.</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
+                        <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 sm:backdrop-blur-md rounded-2xl p-5 sm:p-6 hover:border-white/30 transition-colors duration-300">
+                            <h3 class="text-white text-sm tracking-wide mb-2">Artisanal Craftsmanship</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed">Every stylist trains for years before touching a client chair unsupervised. Technique is never rushed.</p>
+                        </div>
+                        <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 sm:backdrop-blur-md rounded-2xl p-5 sm:p-6 hover:border-white/30 transition-colors duration-300">
+                            <h3 class="text-white text-sm tracking-wide mb-2">Custom Consultations</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed">No service begins without a seated conversation about texture, lifestyle, and long-term hair health.</p>
+                        </div>
+                        <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 sm:backdrop-blur-md rounded-2xl p-5 sm:p-6 hover:border-white/30 transition-colors duration-300">
+                            <h3 class="text-white text-sm tracking-wide mb-2">Luxury Amenities</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed">Private stations, warm towel service, and single-use tool sets for every appointment, without exception.</p>
+                        </div>
+                        <div class="bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 sm:backdrop-blur-md rounded-2xl p-5 sm:p-6 hover:border-white/30 transition-colors duration-300">
+                            <h3 class="text-white text-sm tracking-wide mb-2">Monochrome Discipline</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed">A calm, distraction-free space designed so the focus stays on you and the work in progress.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ / POLICIES ============ -->
+    <section id="policies" class="relative py-20 sm:py-28 border-t border-white/5 bg-zinc-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
+
+            <div class="reveal mb-10 sm:mb-14" x-data>
+                <div class="flex items-center gap-4 mb-4 sm:mb-6">
+                    <span class="h-px w-10 bg-white/40"></span>
+                    <span class="text-[11px] tracking-[0.35em] uppercase text-zinc-400">Good to Know</span>
+                </div>
+                <h2 class="font-serif text-white text-3xl sm:text-4xl leading-tight">
+                    Policies &amp; <span class="serif-italic text-zinc-300">Questions</span>
+                </h2>
+            </div>
+
+            <div x-data="{ activeAccordion: null }" class="reveal divide-y divide-white/10 bg-zinc-900 sm:bg-zinc-900/40 border border-white/15 rounded-2xl px-5 sm:px-8 sm:backdrop-blur-xl">
+
+                <!-- Item 1 -->
+                <div>
+                    <button @click="activeAccordion = activeAccordion === 1 ? null : 1"
+                            class="w-full flex items-center justify-between py-5 sm:py-6 text-left focus-ring"
+                            :aria-expanded="activeAccordion === 1">
+                        <span class="text-white text-base sm:text-lg font-light">What is your cancellation policy?</span>
+                        <span class="ml-4 shrink-0 w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform duration-400" :class="activeAccordion === 1 ? 'rotate-45' : ''">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content" :style="activeAccordion === 1 ? 'grid-template-rows: 1fr' : 'grid-template-rows: 0fr'">
+                        <div class="overflow-hidden">
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed pb-6 pr-4 sm:pr-10">
+                                We ask for at least 24 hours' notice to cancel or reschedule any appointment. Changes made within 24 hours, or missed appointments, are subject to a fee of 50% of the reserved service total, charged to the card on file.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div>
+                    <button @click="activeAccordion = activeAccordion === 2 ? null : 2"
+                            class="w-full flex items-center justify-between py-5 sm:py-6 text-left focus-ring"
+                            :aria-expanded="activeAccordion === 2">
+                        <span class="text-white text-base sm:text-lg font-light">Can I book hair and nail services together?</span>
+                        <span class="ml-4 shrink-0 w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform duration-400" :class="activeAccordion === 2 ? 'rotate-45' : ''">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content" :style="activeAccordion === 2 ? 'grid-template-rows: 1fr' : 'grid-template-rows: 0fr'">
+                        <div class="overflow-hidden">
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed pb-6 pr-4 sm:pr-10">
+                                Yes, many guests pair a color or cut service with a manicure or pedicure in the same visit. Let us know when booking so we can coordinate timing between departments and avoid any overlap in your chair time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div>
+                    <button @click="activeAccordion = activeAccordion === 3 ? null : 3"
+                            class="w-full flex items-center justify-between py-5 sm:py-6 text-left focus-ring"
+                            :aria-expanded="activeAccordion === 3">
+                        <span class="text-white text-base sm:text-lg font-light">Do you require a deposit to book?</span>
+                        <span class="ml-4 shrink-0 w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform duration-400" :class="activeAccordion === 3 ? 'rotate-45' : ''">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content" :style="activeAccordion === 3 ? 'grid-template-rows: 1fr' : 'grid-template-rows: 0fr'">
+                        <div class="overflow-hidden">
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed pb-6 pr-4 sm:pr-10">
+                                A card is required to hold any reservation. Technical color services, bridal bookings, and appointments over two hours require a non-refundable deposit of $50, applied toward your final total.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div>
+                    <button @click="activeAccordion = activeAccordion === 4 ? null : 4"
+                            class="w-full flex items-center justify-between py-5 sm:py-6 text-left focus-ring"
+                            :aria-expanded="activeAccordion === 4">
+                        <span class="text-white text-base sm:text-lg font-light">What if I need to arrive with children or a guest?</span>
+                        <span class="ml-4 shrink-0 w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform duration-400" :class="activeAccordion === 4 ? 'rotate-45' : ''">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content" :style="activeAccordion === 4 ? 'grid-template-rows: 1fr' : 'grid-template-rows: 0fr'">
+                        <div class="overflow-hidden">
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed pb-6 pr-4 sm:pr-10">
+                                To keep the studio calm for every guest, we kindly ask that you attend your appointment on your own. Our lounge seating is limited and reserved for clients receiving service.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOOK CTA ============ -->
+    <section id="book" class="relative py-28 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center reveal" x-data>
+            <h2 class="font-serif text-white text-4xl sm:text-5xl leading-tight text-glow">
+                Reserve your <span class="serif-italic text-zinc-300">chair.</span>
+            </h2>
+            <p class="mt-6 text-zinc-400 font-light max-w-md mx-auto">
+                Appointments are limited to preserve the quality of every session. We recommend booking two to three weeks in advance.
+            </p>
+            <a href="mailto:studio@drshair.com"
+               class="btn-ghost inline-block mt-10 text-xs tracking-[0.2em] uppercase text-black bg-white px-10 py-4 rounded-full hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] focus-ring">Schedule Your Session</a>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="relative border-t border-white/10 py-16 bg-zinc-900/40">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+                <div>
+                    <p class="font-serif text-2xl text-white mb-4">DRS</p>
+                    <p class="text-zinc-500 text-sm font-light leading-relaxed">A monochrome atelier for hair and nail artistry, dedicated to precision, restraint, and considered detail.</p>
+                </div>
+
+                <div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-zinc-500 mb-4">Studio Hours</p>
+                    <ul class="space-y-2 text-sm text-zinc-400 font-light">
+                        <li class="flex justify-between gap-6"><span>Tue - Fri</span><span>10:00 - 19:00</span></li>
+                        <li class="flex justify-between gap-6"><span>Saturday</span><span>09:00 - 17:00</span></li>
+                        <li class="flex justify-between gap-6"><span>Sun - Mon</span><span>Closed</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-zinc-500 mb-4">Location</p>
+                    <p class="text-sm text-zinc-400 font-light leading-relaxed">
+                        214 Marlow Street, Studio 3<br />
+                        Design District<br />
+                        Open by appointment
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-zinc-500 mb-4">Booking</p>
+                    <p class="text-sm text-zinc-400 font-light leading-relaxed">
+                        <a href="mailto:studio@drshair.com" class="hover:text-white transition-colors focus-ring rounded-sm">studio@drshair.com</a><br />
+                        <a href="tel:+15555550142" class="hover:text-white transition-colors focus-ring rounded-sm">+1 (555) 555-0142</a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-[11px] text-zinc-600 font-light">&copy; 2026 DRS Hair Studio. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#policies" class="text-[11px] text-zinc-600 hover:text-zinc-300 transition-colors focus-ring rounded-sm">Cancellation Policy</a>
+                    <a href="#services" class="text-[11px] text-zinc-600 hover:text-zinc-300 transition-colors focus-ring rounded-sm">Full Menu</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-reveal logic -->
+    <script defer src="script.js"></script>
+</body>
+</html>
