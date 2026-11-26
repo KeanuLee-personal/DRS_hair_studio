@@ -46,11 +46,10 @@ body { background: #000; color: #f4f4f5; font-family: 'Inter', sans-serif; -webk
   .fade-edges {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 100%);
             mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 100%);
-    animation: none !important;
-    transform: none !important;
   }
 }
-.drift { animation: drift 22s ease-in-out infinite alternate; }
+:root { color-scheme: only dark; }
+.drift { animation: drift 22s ease-in-out infinite alternate; will-change: transform; backface-visibility: hidden; }
 @keyframes drift { from { transform: scale(1.06) translate3d(0,0,0); } to { transform: scale(1.16) translate3d(-2%,-1.5%,0); } }
 
 .service-row { transition: background-color .35s ease; }
