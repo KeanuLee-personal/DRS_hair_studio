@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only dark" />
 <meta name="darkreader-lock" />
 <title>DRS Hair Studio.</title>
-<meta name="description" content="DRS Hair Studio - a monochrome luxury hair and nail atelier specializing in precision cuts, technical color, and considered manicure & pedicure care." />
+<meta name="description" content="DRS Hair Studio in Tongaat - hair and nail salon offering ladies' cuts and colour, barber fades, manicures and pedicures. 2A Church St, Tongaat." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +76,7 @@
 </header>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
+<section id="top" class="relative lg:min-h-screen flex items-center pt-32 pb-12 lg:pb-20 overflow-hidden">
 
   <!-- layered photography + light -->
   <img src="images/web/hero-salon-interior-lg.jpg"
@@ -97,7 +97,7 @@
 
     <div class="lg:col-span-7 fade-up">
       <span class="glass-soft inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[11px] tracking-[0.25em] uppercase text-zinc-200">
-        <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff]"></span> Est. Hair &amp; Nail Atelier
+        <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff]"></span> Est. 2026
       </span>
 
       <h1 class="mt-8 font-serif text-white leading-[1.05] text-5xl sm:text-6xl lg:text-7xl text-glow">
@@ -124,7 +124,7 @@
                srcset="images/web/styling-station-sm.jpg 600w, images/web/styling-station-lg.jpg 1000w"
                sizes="(min-width: 1024px) 384px, 100vw" loading="lazy"
                alt="Styling station at DRS Hair Studio with lit product shelves and mirror"
-               class="absolute inset-0 w-full h-full object-cover grayscale contrast-125" />
+               class="absolute inset-0 w-full h-full object-cover saturate-[.85] contrast-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
 
           <div class="absolute bottom-4 left-4 right-4 glass rounded-[28px] p-5">
@@ -139,7 +139,7 @@
 </section>
 
 <!-- ============ SERVICE MENU ============ -->
-<section id="services" class="relative py-28 overflow-hidden">
+<section id="services" class="relative pt-12 pb-12 lg:py-28 overflow-hidden">
   <div class="absolute top-20 -left-40 w-[520px] h-[520px] rounded-full bg-white/[0.06] blur-[140px] pointer-events-none"></div>
   <div class="absolute bottom-0 -right-40 w-[520px] h-[520px] rounded-full bg-white/[0.05] blur-[140px] pointer-events-none"></div>
 
@@ -374,7 +374,7 @@
 </section>
 
 <!-- ============ ABOUT / ETHOS ============ -->
-<section id="about" class="relative py-28 overflow-hidden">
+<section id="about" class="relative py-12 lg:py-28 overflow-hidden">
   <img src="images/web/nail-pedicure-lounge-sm.jpg"
        srcset="images/web/nail-pedicure-lounge-sm.jpg 800w, images/web/nail-pedicure-lounge-lg.jpg 1920w"
        sizes="100vw" loading="lazy"
@@ -391,7 +391,7 @@
                srcset="images/web/nail-pedicure-lounge-sm.jpg 800w, images/web/nail-pedicure-lounge-lg.jpg 1920w"
                sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy"
                alt="Nail and pedicure lounge at DRS Hair Studio with a living green wall"
-               class="absolute inset-0 w-full h-full object-cover grayscale contrast-125" />
+               class="absolute inset-0 w-full h-full object-cover saturate-[.85] contrast-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
         </div>
       </div>
@@ -401,6 +401,16 @@
         <h2 class="mt-6 font-serif text-white text-4xl leading-tight mb-10">
           Craft over trend.<br /><span class="serif-italic text-zinc-300">Always considered.</span>
         </h2>
+
+        <!-- Mobile-only colour photo -->
+        <div class="lg:hidden relative rounded-[2rem] overflow-hidden border border-white/10 mb-10" style="aspect-ratio:4/3;">
+          <img src="images/web/nail-pedicure-lounge-sm.jpg"
+               srcset="images/web/nail-pedicure-lounge-sm.jpg 800w, images/web/nail-pedicure-lounge-lg.jpg 1920w"
+               sizes="100vw" loading="lazy"
+               alt="Nail and pedicure lounge at DRS Hair Studio with a living green wall"
+               class="absolute inset-0 w-full h-full object-cover saturate-[.85] contrast-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="glass rounded-[28px] p-6">
@@ -427,7 +437,7 @@
 </section>
 
 <!-- ============ FAQ / POLICIES ============ -->
-<section id="policies" class="relative py-28 overflow-hidden">
+<section id="policies" class="relative py-12 lg:py-28 overflow-hidden">
   <div class="absolute top-10 -right-40 w-[480px] h-[480px] rounded-full bg-white/[0.05] blur-[140px] pointer-events-none"></div>
 
   <div class="relative max-w-4xl mx-auto px-6 lg:px-10">
@@ -450,7 +460,7 @@
         </button>
         <div class="accordion-content" :style="activeAccordion === 1 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
           <div class="overflow-hidden">
-            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">We ask for at least 24 hours' notice to cancel or reschedule any appointment. Changes made within 24 hours, or missed appointments, are subject to a fee of 50% of the reserved service total, charged to the card on file.</p>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">If you need to cancel or reschedule, please let us know as early as possible so we can offer your slot to another client. Call or message us and we'll find a new time that suits you.</p>
           </div>
         </div>
       </div>
@@ -464,7 +474,7 @@
         </button>
         <div class="accordion-content" :style="activeAccordion === 2 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
           <div class="overflow-hidden">
-            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">Yes, many guests pair a color or cut service with a manicure or pedicure in the same visit. Let us know when booking so we can coordinate timing between departments and avoid any overlap in your chair time.</p>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">Yes, many guests pair a colour or cut service with a manicure or pedicure in the same visit. Let us know when booking so we can coordinate timing between departments and avoid any overlap in your chair time.</p>
           </div>
         </div>
       </div>
@@ -478,7 +488,7 @@
         </button>
         <div class="accordion-content" :style="activeAccordion === 3 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
           <div class="overflow-hidden">
-            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">A card is required to hold any reservation. Technical color services, bridal bookings, and appointments over two hours require a non-refundable deposit of $50, applied toward your final total.</p>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">This depends on the service you're booking. Call or message us and we'll confirm whether a deposit is needed when we set up your appointment.</p>
           </div>
         </div>
       </div>
@@ -502,16 +512,20 @@
 </section>
 
 <!-- ============ BOOK CTA ============ -->
-<section id="book" class="relative py-8 lg:py-24 lg:px-4">
+<section id="book" class="relative pt-0 pb-8 lg:py-24 lg:px-4">
   <div class="reveal relative max-w-5xl mx-auto lg:rounded-[3rem] overflow-hidden lg:border lg:border-white/10">
-    <img src="images/web/wash-and-styling-area-lg.jpg"
-         srcset="images/web/wash-and-styling-area-sm.jpg 800w, images/web/wash-and-styling-area-lg.jpg 1920w"
-         sizes="(min-width: 1024px) 1024px, 100vw" loading="lazy"
-         alt="" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-30 lg:opacity-40 fade-edges drift" />
-    <div class="absolute inset-0 bg-gradient-to-b from-black via-black/50 to-black lg:from-black/60 lg:via-transparent lg:to-black/80"></div>
-    <div class="hidden lg:block absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] rounded-full bg-white/15 blur-[110px]"></div>
+    <!-- static wrapper holds filter; only the inner image animates (prevents mobile flicker).
+         Inset a few px from the container edge so no sub-pixel row of the photo can leak as a line. -->
+    <div class="absolute inset-x-0 top-3 bottom-3 lg:inset-0 z-0 overflow-hidden grayscale contrast-125 opacity-30 lg:opacity-40 pointer-events-none">
+      <img src="images/web/wash-and-styling-area-lg.jpg"
+           srcset="images/web/wash-and-styling-area-sm.jpg 800w, images/web/wash-and-styling-area-lg.jpg 1920w"
+           sizes="(min-width: 1024px) 1024px, 100vw" loading="lazy" decoding="async"
+           alt="" class="absolute inset-0 w-full h-full object-cover drift" />
+    </div>
+    <div class="absolute inset-0 z-[1] bg-gradient-to-b from-black via-black/50 to-black lg:from-black/60 lg:via-transparent lg:to-black/80"></div>
+    <div class="hidden lg:block absolute z-[1] -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] rounded-full bg-white/15 blur-[110px]"></div>
 
-    <div class="relative px-6 py-40 lg:py-24 text-center">
+    <div class="relative z-[2] px-6 py-20 lg:py-24 text-center">
       <div class="glass-strong rounded-[2.25rem] max-w-2xl mx-auto px-6 sm:px-12 py-12">
         <h2 class="font-serif text-white text-4xl sm:text-5xl leading-tight text-glow">
           Reserve your <span class="serif-italic text-zinc-300">chair.</span>
@@ -538,17 +552,20 @@
       <div>
         <p class="text-[10px] tracking-[0.3em] uppercase text-zinc-400 mb-4">Studio Hours</p>
         <ul class="space-y-2 text-sm text-zinc-300 font-light">
-          <li class="flex justify-between gap-6"><span>Tue - Fri</span><span>10:00 - 19:00</span></li>
-          <li class="flex justify-between gap-6"><span>Saturday</span><span>09:00 - 17:00</span></li>
-          <li class="flex justify-between gap-6"><span>Sun - Mon</span><span>Closed</span></li>
+          <li class="flex justify-between gap-6"><span>Mon - Fri</span><span>08:00 - 17:00</span></li>
+          <li class="flex justify-between gap-6"><span>Saturday</span><span>08:00 - 15:00</span></li>
+          <li class="flex justify-between gap-6"><span>Sunday</span><span>Closed</span></li>
         </ul>
       </div>
 
       <div>
         <p class="text-[10px] tracking-[0.3em] uppercase text-zinc-400 mb-4">Location</p>
-        <p class="text-sm text-zinc-300 font-light leading-relaxed">
-          214 Marlow Street, Studio 3<br />Design District<br />Open by appointment
-        </p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=2A+Church+St%2C+Tongaat%2C+4399%2C+South+Africa"
+           target="_blank" rel="noopener noreferrer"
+           class="block text-sm text-zinc-300 font-light leading-relaxed hover:text-white transition-colors focus-ring">
+          2A Church St<br />Tongaat, 4399<br />South Africa
+          <span class="mt-2 block text-[10px] tracking-[0.25em] uppercase text-zinc-500">Get directions &rarr;</span>
+        </a>
       </div>
 
       <div>
